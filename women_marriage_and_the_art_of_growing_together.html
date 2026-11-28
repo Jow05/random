@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Women, Marriage, and the Art of Growing Together — Personal Journal</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Custom Palette & Typography Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF5EF',
+            creamDark: '#F2E9DE',
+            maroon: '#581825',
+            maroonLight: '#7A2536',
+            mintSoft: '#A8DCC5',
+            mintDark: '#76B99D',
+            pinkSoft: '#FBE3EB',
+            charcoal: '#2C2425',
+            eveningBg: '#1E1819',
+            eveningCard: '#282022',
+            eveningText: '#EDE4E0',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #FAF5EF;
+      --bg-surface: #FFFFFF;
+      --bg-card-pink: #FBE3EB;
+      --bg-card-mint: rgba(168, 220, 197, 0.22);
+      --text-main: #2C2425;
+      --text-muted: #5E5052;
+      --accent-primary: #581825;
+      --accent-mint: #76B99D;
+      --border-subtle: rgba(88, 24, 37, 0.14);
+      --body-font-size: 1.125rem; /* 18px default */
+    }
+
+    body.evening-mode {
+      --bg-page: #1D1718;
+      --bg-surface: #271F21;
+      --bg-card-pink: rgba(251, 227, 235, 0.08);
+      --bg-card-mint: rgba(168, 220, 197, 0.10);
+      --text-main: #EDE4E0;
+      --text-muted: #B9ABA8;
+      --accent-primary: #F2B5C4;
+      --accent-mint: #8AD1B3;
+      --border-subtle: rgba(251, 227, 235, 0.16);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Editorial Article Typography */
+    .essay-content {
+      font-size: var(--body-font-size);
+      line-height: 1.85;
+      max-width: 68ch;
+    }
+
+    .essay-content p {
+      margin-bottom: 1.55em;
+      letter-spacing: -0.005em;
+    }
+
+    /* Editorial Drop Cap on Intro Paragraph */
+    .drop-cap::first-letter {
+      font-family: 'Playfair Display', serif;
+      float: left;
+      font-size: 4.1rem;
+      line-height: 0.82;
+      padding-top: 0.1rem;
+      padding-right: 0.75rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    /* Dialogue Indentation & Styling */
+    .dialogue-quote {
+      border-left: 3px solid var(--accent-mint);
+      padding-left: 1.15rem;
+      color: var(--text-main);
+      font-style: italic;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-page);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(88, 24, 37, 0.25);
+      border-radius: 9999px;
+    }
+    body.evening-mode ::-webkit-scrollbar-thumb {
+      background: rgba(251, 227, 235, 0.25);
+    }
+
+    /* Active TOC Link */
+    .toc-link.active {
+      color: var(--accent-primary);
+      font-weight: 600;
+      background-color: var(--bg-card-pink);
+      border-left: 3px solid var(--accent-primary);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FBE3EB] selection:text-[#581825]">
+
+  <!-- Top Fixed Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-black/5">
+    <div id="reading-progress" class="h-full w-0 bg-gradient-to-r from-[#581825] via-[#7A2536] to-[#76B99D] transition-all duration-150"></div>
+  </div>
+
+  <!-- Sticky Top Reader Bar -->
+  <header class="sticky top-1.5 z-40 mx-auto max-w-6xl px-4 sm:px-6 pt-3">
+    <div class="flex items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 shadow-sm backdrop-blur-md transition-colors"
+         style="background-color: color-mix(in srgb, var(--bg-page) 86%, transparent); border-color: var(--border-subtle);">
+      
+      <!-- Journal Brand / Mobile TOC Trigger -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-toc-btn" aria-label="Toggle Chapters"
+                class="lg:hidden inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition hover:opacity-85"
+                style="background-color: var(--bg-card-pink); color: var(--accent-primary);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h12M4 18h8"/>
+          </svg>
+          <span>Chapters</span>
+        </button>
+
+        <a href="#top" class="hidden sm:flex items-center gap-2 text-xs font-semibold tracking-wider uppercase" style="color: var(--accent-primary);">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#76B99D]"></span>
+          <span>Personal Essay &amp; Reflection</span>
+        </a>
+      </div>
+
+      <!-- Current Section Indicator (Desktop/Tablet) -->
+      <div id="current-chapter-label" class="hidden md:block truncate max-w-xs text-xs font-medium opacity-75">
+        Introduction
+      </div>
+
+      <!-- Reader Controls: Font Size + Cream/Evening Mode -->
+      <div class="flex items-center gap-2">
+        <!-- Font Size Controls -->
+        <div class="flex items-center rounded-xl border p-0.5" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+          <button type="button" data-font="small" class="font-size-btn rounded-lg px-2.5 py-1.5 text-xs font-medium transition" title="Small text">A-</button>
+          <button type="button" data-font="medium" class="font-size-btn rounded-lg px-2.5 py-1.5 text-xs font-bold transition" title="Medium text">A</button>
+          <button type="button" data-font="large" class="font-size-btn rounded-lg px-2.5 py-1.5 text-sm font-bold transition" title="Large text">A+</button>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button"
+                class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition hover:opacity-90"
+                style="border-color: var(--border-subtle); background-color: var(--bg-card-pink); color: var(--accent-primary);">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Evening</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Collapsible Chapter Drawer -->
+    <nav id="mobile-toc-drawer" class="hidden lg:hidden mt-2 rounded-2xl border p-4 shadow-lg backdrop-blur-md"
+         style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <div class="flex items-center justify-between mb-2 pb-2 border-b" style="border-color: var(--border-subtle);">
+        <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">Table of Contents</span>
+        <button id="close-mobile-toc" class="text-xs opacity-70 hover:opacity-100 p-1">✕ Close</button>
+      </div>
+      <ul class="space-y-1 text-sm" id="mobile-toc-list"></ul>
+    </nav>
+  </header>
+
+  <!-- Main Editorial Hero Section -->
+  <section id="top" class="mx-auto max-w-4xl px-5 sm:px-8 pt-10 pb-8 sm:pt-16 sm:pb-12 text-center">
+    <div class="inline-flex flex-wrap items-center justify-center gap-2.5 mb-6">
+      <span class="rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase"
+            style="background-color: var(--bg-card-pink); color: var(--accent-primary);">
+        Personal Journal
+      </span>
+      <span class="rounded-full px-3.5 py-1 text-xs font-medium"
+            style="background-color: var(--bg-card-mint); color: var(--text-main);">
+        14 min read · 8 Parts
+      </span>
+      <span class="rounded-full px-3.5 py-1 text-xs font-medium"
+            style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-muted);">
+        24 November 2026
+      </span>
+    </div>
+
+    <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.15] tracking-tight mb-6"
+        style="color: var(--accent-primary);">
+      Women, Marriage, and the Art of Growing Together
+    </h1>
+
+    <div class="mx-auto flex items-center justify-center gap-3 text-xs sm:text-sm opacity-75">
+      <span class="h-px w-10 bg-[#76B99D]"></span>
+      <span>Reflections on Independence, Partnership &amp; Unlearning</span>
+      <span class="h-px w-10 bg-[#76B99D]"></span>
+    </div>
+  </section>
+
+  <!-- Main Content & Sticky Desktop Sidebar Grid -->
+  <main class="mx-auto max-w-6xl px-5 sm:px-8 pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+      <!-- Sticky Desktop Table of Contents (Left Sidebar) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-24">
+        <div class="rounded-3xl border p-6 shadow-sm transition-colors"
+             style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-serif text-base font-bold tracking-tight" style="color: var(--accent-primary);">
+              Journal Chapters
+            </h2>
+            <span id="percent-read" class="rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  style="background-color: var(--bg-card-mint); color: var(--text-main);">
+              0%
+            </span>
+          </div>
+          <nav aria-label="Essay Chapters">
+            <ul id="desktop-toc-list" class="space-y-1 text-xs leading-relaxed">
+              <!-- Populated dynamically via JS to match headings -->
+            </ul>
+          </nav>
+
+          <!-- Quick Jump to Saved Quotes / Reflections -->
+          <div class="mt-6 pt-4 border-t flex items-center justify-between" style="border-color: var(--border-subtle);">
+            <a href="#reflection-sanctuary" class="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline" style="color: var(--accent-primary);">
+              <span>✦ Saved Quotes &amp; Notes</span>
+              <span id="saved-count-badge" class="rounded-full px-2 py-0.5 text-[11px]" style="background-color: var(--bg-card-pink);">0</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Essay Reading Column -->
+      <article id="essay-article" class="lg:col-span-8 essay-content mx-auto w-full">
+
+        <!-- Introductory Reflection -->
+        <div id="intro" class="scroll-mt-28 rounded-3xl border p-6 sm:p-9 mb-12 shadow-sm"
+             style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <p class="drop-cap mb-0">
+            From my last relationship, I learned a lot. I learned how to love without losing my sense of self, how to acknowledge my mistakes, and how sometimes, a person comes into our lives to bring out old wounds we did not even realize were still there. Through that experience, I learned that before deciding to spend our lives together, two people need to know themselves, understand each other, and be willing to learn—not just to love each other, but to grow together.
+          </p>
+        </div>
+
+        <!-- PART 1 -->
+        <section id="part-1" class="scroll-mt-28 mb-14">
+          <div class="mb-5">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2"
+                  style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+              Part 1
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug" style="color: var(--accent-primary);">
+              The Women in My Family and Financial Independence
+            </h2>
+          </div>
+
+          <p>I grew up in a family where the women were accustomed to earning their own income. My grandmother, my mother, and now me. My older sister, however, took a different path.</p>
+
+          <p>Ever since I was little, my father had always reminded me to have my own money, be able to stand on my own two feet, and never depend entirely on my future husband.</p>
+
+          <p>It was not because my father could not provide for my needs. Quite the opposite. He has always been an incredible provider for our family. In fact, I never had to wait until I earned my own money to buy something I wanted.</p>
+
+          <p>But why did I still need to have my own money?</p>
+
+          <p>Back when I was in middle school, I used to think, "It must be nice not having to work. Just marry a rich man and spend the rest of my days doing nothing."</p>
+
+          <p>Especially since finding a job nowadays seems to be a challenge in itself. Even getting a job is so difficult. Hahaha.</p>
+
+          <p>But as I grew older, I started to understand the reason behind my father's advice.</p>
+
+          <p>Let me explain through a simple example from my own family.</p>
+        </section>
+
+        <div class="my-10 flex items-center justify-center gap-3 opacity-50">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76B99D]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+        </div>
+
+        <!-- PART 2 -->
+        <section id="part-2" class="scroll-mt-28 mb-14">
+          <div class="mb-5">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2"
+                  style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+              Part 2
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug" style="color: var(--accent-primary);">
+              When Marriage Does Not Go According to Plan
+            </h2>
+          </div>
+
+          <p>My older sister is a stay-at-home mother. How did that happen?</p>
+
+          <p>A few months after she graduated from university, my brother-in-law came to our house to formally ask for my sister's hand in marriage.</p>
+
+          <p>Of course, not everyone immediately agreed. One of them was my mother.</p>
+
+          <p class="dialogue-quote">"Isn't she too young? Why doesn't she find a job first?"</p>
+
+          <p>My father? He was a little unsure, too. From his perspective, there was no strong enough reason to reject the proposal. Besides, in Islam, marriage is encouraged when someone is ready for it. Although, of course, my father's principle remained the same: his daughter should work.</p>
+
+          <p>My mother, however, still firmly believed that my sister should have a job, both before and after marriage.</p>
+
+          <p>In Javanese culture, there is a traditional philosophy often considered when evaluating a potential spouse and their family. It is known as <em>bibit, bebet, bobot</em>.</p>
+
+          <p>What does that mean?</p>
+
+          <!-- Cultural Concept Grid: Bibit, Bebet, Bobot -->
+          <div class="my-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl border-2 p-5 transition-transform hover:-translate-y-0.5"
+                 style="background-color: var(--bg-card-pink); border-color: rgba(88, 24, 37, 0.25);">
+              <span class="inline-block rounded-lg px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-2"
+                    style="background-color: var(--bg-surface); color: var(--accent-primary);">
+                01 · Origins
+              </span>
+              <p class="!mb-0 text-sm leading-relaxed">
+                <strong class="font-serif text-base block mb-1" style="color: var(--accent-primary);">Bibit:</strong>
+                A person's family background and origins. How they were raised, who their parents are, what their family is like, and the environment in which they grew up.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border-2 p-5 transition-transform hover:-translate-y-0.5"
+                 style="background-color: var(--bg-surface); border-color: rgba(88, 24, 37, 0.25);">
+              <span class="inline-block rounded-lg px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-2"
+                    style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+                02 · Standing
+              </span>
+              <p class="!mb-0 text-sm leading-relaxed">
+                <strong class="font-serif text-base block mb-1" style="color: var(--accent-primary);">Bebet:</strong>
+                Traditionally, this relates to a person's social and economic circumstances, including their lifestyle, occupation, and how they carry themselves in society.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border-2 p-5 transition-transform hover:-translate-y-0.5"
+                 style="background-color: var(--bg-card-pink); border-color: rgba(88, 24, 37, 0.25);">
+              <span class="inline-block rounded-lg px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-2"
+                    style="background-color: var(--bg-surface); color: var(--accent-primary);">
+                03 · Character
+              </span>
+              <p class="!mb-0 text-sm leading-relaxed">
+                <strong class="font-serif text-base block mb-1" style="color: var(--accent-primary);">Bobot:</strong>
+                A person's inner qualities, including their personality, morals, intelligence, mindset, and knowledge.
+              </p>
+            </div>
+          </div>
+
+          <p>After considering everything, my father eventually agreed to the proposal.</p>
+
+          <p>However, there was one important thing he emphasized: my sister still had to make an effort to find a job, even after getting married. My brother-in-law agreed to this as well.</p>
+
+          <p>Unfortunately, until today, even after having two children, my sister is still a stay-at-home mother.</p>
+
+          <p>At first, their life seemed very comfortable. My brother-in-law worked at a large state-owned company in the gas industry. His income was even higher than my parents' combined salaries.</p>
+
+          <p>But who would have thought that things could change so drastically?</p>
+
+          <p>A family that once lived comfortably now has to struggle just to pay off debts. They have been chased by investors and creditors, and their situation even made it into the newspapers.</p>
+
+          <p>My own parents were among those investors.</p>
+
+          <p>The money they had saved over approximately 20 years of working was gone just like that.</p>
+
+          <p>And some of that money had actually been set aside for my university expenses. As a result, my allowance was cut in half compared to what my older sister used to receive.</p>
+
+          <p>It's tough being the youngest child. Huhu.</p>
+
+          <p>Ironically, it was my parents' house that eventually became the place debt collectors came to intimidate and harass them. At one point, my niece was even almost kidnapped and held hostage.</p>
+
+          <p>My life honestly feels like a movie. Hahaha.</p>
+
+          <p>From this experience, I began to realize one thing: just because life looks safe and comfortable today does not mean it will stay that way in the future.</p>
+        </section>
+
+        <div class="my-10 flex items-center justify-center gap-3 opacity-50">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76B99D]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+        </div>
+
+        <!-- PART 3 -->
+        <section id="part-3" class="scroll-mt-28 mb-14">
+          <div class="mb-5">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2"
+                  style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+              Part 3
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug" style="color: var(--accent-primary);">
+              Being the Bridge Within the Family
+            </h2>
+          </div>
+
+          <p>As the youngest child, I might look like a carefree person from the outside. I joke around a lot, act like the family clown, and almost always wear a smile.</p>
+
+          <p>But in reality, my role at home is not quite that simple.</p>
+
+          <p>I often find myself being the bridge between family members. Listening to one side, understanding the other, and trying to keep everything running smoothly.</p>
+
+          <p>There is one particular moment I still remember clearly.</p>
+
+          <p>At the time, I was out on a little date with my father. We were having soto together.</p>
+
+          <p>In the middle of our conversation, my father suddenly asked,</p>
+
+          <p class="dialogue-quote">"You understand now, don't you, why a woman should have her own money?"</p>
+
+          <p>Then he began to explain.</p>
+
+          <p class="dialogue-quote">"Imagine if your sister had been working. The two of them could have shared the responsibilities. Your sister's income could have helped cover the family's monthly expenses. Even though providing for the family is primarily her husband's responsibility, there is nothing wrong with her contributing.</p>
+
+          <p class="dialogue-quote">"That way, her husband could focus more on resolving the issues with the investors. Hopefully, the problems could be settled sooner, and the debt would not be passed down to their children."</p>
+
+          <p>My father continued,</p>
+
+          <!-- Featured Pull Quote: Father's Wisdom -->
+          <blockquote class="saveable-quote relative my-8 rounded-3xl border-l-4 p-6 sm:p-8 shadow-sm"
+                      style="background-color: var(--bg-card-pink); border-color: var(--accent-primary);">
+            <div class="flex items-start justify-between gap-4">
+              <p class="!mb-0 font-serif text-xl sm:text-2xl italic font-semibold leading-relaxed" style="color: var(--accent-primary);">
+                "At the end of the day, marriage is not just about two people living together. Marriage is teamwork."
+              </p>
+              <button type="button" class="bookmark-btn shrink-0 rounded-xl p-2 text-xs font-semibold transition hover:scale-105"
+                      style="background-color: var(--bg-surface); color: var(--accent-primary);"
+                      data-quote="At the end of the day, marriage is not just about two people living together. Marriage is teamwork."
+                      title="Save this quote">
+                ♡ Save
+              </button>
+            </div>
+          </blockquote>
+
+          <p>Then he gave me a few examples.</p>
+
+          <p class="dialogue-quote">"Imagine if one day you got married, and then your husband suddenly passed away or left you for another woman. Who would provide for you? Sure, your mother and I might still be around. But what if one day you truly had no one to rely on?"</p>
+
+          <p class="dialogue-quote">"Or what if your husband suddenly became ill? If his condition still allowed him to work, perhaps things would be manageable. But what if he became seriously ill? Eventually, your savings would run out. You would also have to help support the family."</p>
+
+          <p class="dialogue-quote">"There are no certainties in this world. No one can guarantee that everything will go smoothly."</p>
+
+          <p>I just sat there quietly.</p>
+
+          <p>Not because I had nothing to say, but because, for the first time, I truly understood what my father meant.</p>
+
+          <p>He was not teaching me to distrust men or to see marriage as something frightening.</p>
+
+          <p>He was teaching me to be prepared for life.</p>
+
+          <p>That loving someone does not mean giving up your own ability to survive and leaving everything entirely in their hands.</p>
+        </section>
+
+        <div class="my-10 flex items-center justify-center gap-3 opacity-50">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76B99D]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+        </div>
+
+        <!-- PART 4 -->
+        <section id="part-4" class="scroll-mt-28 mb-14">
+          <div class="mb-5">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2"
+                  style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+              Part 4
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug" style="color: var(--accent-primary);">
+              My Mother's Advice: Don't Rush into Marriage
+            </h2>
+          </div>
+
+          <p>If my time with my father was a soto date, my story with my mother is a little different. More often than not, I end up being her driver. Hahaha.</p>
+
+          <p>One day, my mother brought up the same topic again.</p>
+
+          <p class="dialogue-quote">"You know why you need to work, right?"</p>
+
+          <p>In my head, I immediately thought, Oh no, this topic again.</p>
+
+          <p>My mother told me how the money my parents had saved over approximately 20 years of working as civil servants had simply disappeared because of that investment.</p>
+
+          <p>My mother had actually warned us from the beginning that my sister should work first.</p>
+
+          <p class="dialogue-quote">"That's why I always tell you not to rush into marriage. After graduating from university, take some time to enjoy yourself first. If you want to travel, go ahead. If you want to buy something, go ahead. Enjoy your time."</p>
+
+          <p class="dialogue-quote">"Think of it as a reward for fulfilling your responsibilities as a child and as a student."</p>
+
+          <p class="dialogue-quote">"Once you've had your fill, then you can start thinking about working."</p>
+
+          <p>My mother also emphasized that she did not expect me to have a lot of money.</p>
+
+          <!-- Featured Pull Quote: Mother's Advice -->
+          <blockquote class="saveable-quote relative my-8 rounded-3xl border-l-4 p-6 sm:p-8 shadow-sm"
+                      style="background-color: var(--bg-card-mint); border-color: var(--accent-mint);">
+            <div class="flex items-start justify-between gap-4">
+              <p class="!mb-0 font-serif text-lg sm:text-xl italic leading-relaxed" style="color: var(--text-main);">
+                "What I want is simple. I want you to have your own income so that you are not easily looked down on as a woman. I want you to have something to fall back on when, one day, there is no one standing beside you."
+              </p>
+              <button type="button" class="bookmark-btn shrink-0 rounded-xl p-2 text-xs font-semibold transition hover:scale-105"
+                      style="background-color: var(--bg-surface); color: var(--accent-primary);"
+                      data-quote="What I want is simple. I want you to have your own income so that you are not easily looked down on as a woman. I want you to have something to fall back on when, one day, there is no one standing beside you."
+                      title="Save this quote">
+                ♡ Save
+              </button>
+            </div>
+          </blockquote>
+
+          <p class="dialogue-quote">"And remember, your husband needs to work, too."</p>
+
+          <p>The essence of my mother's message was more or less the same as my father's.</p>
+
+          <p>Financial independence does not mean that we do not need other people. Nor does it mean that we must always be capable of doing everything on our own.</p>
+
+          <p>However, we still need to have the ability to stand on our own when life no longer goes our way.</p>
+        </section>
+
+        <div class="my-10 flex items-center justify-center gap-3 opacity-50">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76B99D]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+        </div>
+
+        <!-- PART 5 -->
+        <section id="part-5" class="scroll-mt-28 mb-14">
+          <div class="mb-5">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2"
+                  style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+              Part 5
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug" style="color: var(--accent-primary);">
+              They Were Not Born Rich. They Built Everything from Scratch.
+            </h2>
+          </div>
+
+          <p>Now, this is the most interesting part.</p>
+
+          <p>Why have my parents never demanded that we become rich, yet always taught us the importance of working and being independent?</p>
+
+          <p>The answer can be found in their own life journeys.</p>
+
+          <p>My mother came from a very well-off family. Back in the 1950s, her family already owned three cars in Surabaya, one of the largest cities in Indonesia.</p>
+
+          <p>My mother was one of three siblings. Each child had their own nanny because my grandmother worked as an accountant at a company, and my grandfather worked at the same company.</p>
+
+          <p>Meanwhile, my father came from a modest family in Sidoarjo.</p>
+
+          <p>My grandfather was both a teacher and a farmer. If you were to call them wealthy, perhaps you could, considering they owned several hectares of agricultural land. However, my grandmother had only received an elementary school education.</p>
+
+          <p>Long story short, my parents had to leave their hometowns and move to a small village in Tulungagung Regency, where I was born.</p>
+
+          <p>People did not even know exactly where that area was. Apparently, even the governor who issued the official placement order did not know precisely where the location was.</p>
+
+          <p>Back then, the area did not even have electricity.</p>
+
+          <p>Sometimes I think, my mother was pretty amazing. She was incredibly brave to step outside her comfort zone.</p>
+
+          <p>Just imagine. She used to travel everywhere sitting comfortably in a car, have her meals prepared by household staff, and have almost all her needs taken care of.</p>
+
+          <p>Then suddenly, she had to live in an area that did not even have electricity.</p>
+
+          <p>My maternal grandparents were genuinely shocked when they saw the living conditions in my mother's new home.</p>
+
+          <p>My father, on the other hand, was already accustomed to a simple lifestyle. His family did not even have a stove back then and still cooked using firewood.</p>
+
+          <p>Fun fact: before becoming a civil servant, my mother actually worked at a stove factory.</p>
+
+          <p>They truly built their life from scratch.</p>
+
+          <p>They did not immediately buy a house. Instead, they lived in a modest rented room. Back in the 1980s, civil servants' salaries were only around a hundred thousand rupiah or even less. Converted into RMB, it would not even have reached 50 RMB. Hahaha.</p>
+
+          <p>My father traveled by motorcycle, while my mother took a <em>becak</em>, a traditional form of transportation commonly used back then.</p>
+
+          <p>From having a private car to taking a <em>becak</em>?</p>
+
+          <p>From a life where everything was readily available to one where everything had to be built little by little.</p>
+
+          <p>My mother once told me that being with my father allowed her to experience many things she had never experienced before. She was not even used to taking public transportation, such as intercity buses, because growing up, she had always traveled by car.</p>
+
+          <p>And because my grandfather was a farmer, my mother got to step into a rice field for the first time.</p>
+
+          <p>She was absolutely delighted!</p>
+
+          <p>To the point that my grandfather was confused to see someone who was actually happy about getting all muddy in the rice fields. Hahaha.</p>
+
+          <p>From their journey, I learned that we do not always have to hold on to the comfortable life we once had. Sometimes, there are phases in life when we have to start over, adapt, and rebuild everything from the beginning.</p>
+
+          <p>And perhaps that is one of the reasons my parents have always taught us to work.</p>
+
+          <p>They know what it feels like to have many things, lose that comfort, and then rebuild their lives all over again.</p>
+        </section>
+
+        <div class="my-10 flex items-center justify-center gap-3 opacity-50">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76B99D]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+        </div>
+
+        <!-- PART 6 -->
+        <section id="part-6" class="scroll-mt-28 mb-14">
+          <div class="mb-5">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2"
+                  style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+              Part 6
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug" style="color: var(--accent-primary);">
+              Why Must Women Choose Between Career and Family?
+            </h2>
+          </div>
+
+          <p>There is something I truly admire about my parents.</p>
+
+          <p>In a world that often has its own standards for marriage, they have never taught me that a woman must sacrifice one of her roles.</p>
+
+          <p>They have also taught us that men have a responsibility as <em>qawwam</em> within the family—a role that involves leadership, protection, and responsibility.</p>
+
+          <p>Yet I often find myself questioning the standards that have developed in society today.</p>
+
+          <p>Men must be rich. Women do not need to work. Women must choose between being mothers and pursuing careers.</p>
+
+          <p>And there is one thing that frustrates me the most:</p>
+
+          <!-- Bold Editorial Statement Callout -->
+          <div class="my-8 rounded-3xl border-2 p-6 sm:p-8 text-center shadow-sm"
+               style="background-color: var(--bg-card-pink); border-color: var(--accent-primary);">
+            <p class="!mb-0 font-serif text-xl sm:text-2xl font-bold tracking-wide" style="color: var(--accent-primary);">
+              <strong>WHY ARE WOMEN ALWAYS EXPECTED TO CHOOSE?</strong>
+            </p>
+          </div>
+
+          <p>Why must a woman choose between being a mother and having a career when, in reality, both can be pursued together?</p>
+
+          <p>My mother is living proof that it is possible.</p>
+
+          <p>And why is the same question rarely directed at men?</p>
+
+          <p>Why does nobody ask, "Do you want to focus on being a father or pursuing your career?"</p>
+
+          <p>After all, a father's role is just as important within a family.</p>
+
+          <p>For a daughter, her father can be her first love and one of her earliest examples of how a man should treat a woman. Later in life, that experience can help shape her expectations of how she hopes to be treated by her future partner.</p>
+
+          <p>For a son, his father is one of the figures who teaches him what it means to be a man. How to be strong without losing his gentleness, how to be responsible, and how to treat women with respect.</p>
+
+          <p>A son also learns from the way his father treats his mother.</p>
+
+          <p>After all, children belong to both their mother and father, don't they?</p>
+
+          <p>They are not only the mother's responsibility, nor are they only the father's responsibility.</p>
+
+          <p>It is true that a mother is her child's first school. However, that does not mean that education and parenting should be the mother's responsibility alone.</p>
+
+          <p>I have also come across various discussions about the importance of a father's involvement in a child's development. A father's presence is not simply about providing financial support, but also about giving time, attention, affection, and emotional support.</p>
+
+          <p>And this is where I learned something:</p>
+
+          <p>We will always try to make time for the people we love, no matter how busy we are or how exhausted we may feel.</p>
+
+          <p>This does not mean that every parent must always have exactly the same amount of time available. However, both parents need to be present and take part in their children's lives.</p>
+
+          <p>Managing the household, raising children, and earning a living should be discussed as family responsibilities that need to be shared.</p>
+
+          <p>They should not automatically become a woman's responsibility simply because she is a wife or a mother.</p>
+        </section>
+
+        <div class="my-10 flex items-center justify-center gap-3 opacity-50">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76B99D]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+        </div>
+
+        <!-- PART 7 -->
+        <section id="part-7" class="scroll-mt-28 mb-14">
+          <div class="mb-5">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2"
+                  style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+              Part 7
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug" style="color: var(--accent-primary);">
+              Equality Does Not Mean Everything Has to Be the Same
+            </h2>
+          </div>
+
+          <p>This is where I began to realize that there has always been a division of roles in my family.</p>
+
+          <p>And as it turns out, that division of responsibilities was very structured.</p>
+
+          <p>My mother is an extremely disciplined person. Her daily schedule is practically like a soldier's.</p>
+
+          <p>Around 4–5 a.m., she would already be awake, preparing breakfast. By 6 a.m., the food would be ready, and the whole family would have breakfast together.</p>
+
+          <p>After breakfast, once the dishes were washed, my father would be responsible for taking out the trash.</p>
+
+          <p>Then we would leave for work and school.</p>
+
+          <p>Around lunchtime, at approximately 12 p.m., my parents would try their best to have lunch together. Even though their offices were in different directions, my father would often pick my mother up so they could find somewhere to eat.</p>
+
+          <p>As for me, I had lunch at school because my school day ended at 3 p.m.</p>
+
+          <p>Usually, I would wait for about an hour until my parents finished work at 4 p.m.</p>
+
+          <p>After getting home, I would continue with my tutoring lessons. My father was usually the one who took me there. If he was busy with office work, my mother would take over.</p>
+
+          <p>So, what about the household chores?</p>
+
+          <p>As it turns out, my father also had quite a lot of responsibilities.</p>
+
+          <!-- Structured Household Division Card -->
+          <div class="my-7 rounded-2xl border p-5 sm:p-6"
+               style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <div class="text-xs font-bold uppercase tracking-wider mb-4" style="color: var(--accent-primary);">
+              Daily Partnership in Our Home
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base">
+              <div class="flex items-center justify-between rounded-xl px-4 py-2.5" style="background-color: var(--bg-card-mint);">
+                <span>Doing the laundry:</span>
+                <strong style="color: var(--accent-primary);">my father.</strong>
+              </div>
+              <div class="flex items-center justify-between rounded-xl px-4 py-2.5" style="background-color: var(--bg-card-mint);">
+                <span>Hanging the laundry out to dry:</span>
+                <strong style="color: var(--accent-primary);">my father.</strong>
+              </div>
+              <div class="flex items-center justify-between rounded-xl px-4 py-2.5" style="background-color: var(--bg-card-mint);">
+                <span>Sweeping the house:</span>
+                <strong style="color: var(--accent-primary);">my father.</strong>
+              </div>
+              <div class="flex items-center justify-between rounded-xl px-4 py-2.5" style="background-color: var(--bg-card-pink);">
+                <span>Mopping the floor:</span>
+                <strong style="color: var(--accent-primary);">my mother.</strong>
+              </div>
+              <div class="flex items-center justify-between rounded-xl px-4 py-2.5" style="background-color: var(--bg-card-pink);">
+                <span>Cooking:</span>
+                <strong style="color: var(--accent-primary);">my mother.</strong>
+              </div>
+              <div class="flex items-center justify-between rounded-xl px-4 py-2.5" style="background-color: var(--bg-card-mint);">
+                <span>Taking out the trash:</span>
+                <strong style="color: var(--accent-primary);">my father.</strong>
+              </div>
+            </div>
+          </div>
+
+          <p>And there were many other things I have not mentioned.</p>
+
+          <p>When my father was promoted and his workload became heavier, he did not simply leave all the household chores to my mother. Instead, they hired a domestic helper to assist with the housework.</p>
+
+          <p>My sister and I were not expected to do household chores every day, either. Back then, our only responsibilities were studying, attending tutoring lessons, and spending our parents' money. Hahaha.</p>
+
+          <p>I once heard an Islamic scholar explain that equality does not necessarily mean that both partners must have exactly the same level of education, income, or background.</p>
+
+          <p>For example, a husband and wife do not necessarily need to both have master's degrees to be considered equal. Nor do they have to possess exactly the same amount of wealth.</p>
+
+          <p>It does not necessarily work that way.</p>
+
+          <p>There are other things to consider, including a person's background, habits, and the way they were raised.</p>
+
+          <p>Imagine a woman who grew up never being asked to clean the house or cook because her family always had domestic helpers.</p>
+
+          <p>Then, after getting married, she is suddenly expected to sweep, mop, cook, and handle all the household chores by herself.</p>
+
+          <p>Can that really be considered fair?</p>
+
+          <p>If she was raised in a particular environment, shouldn't her partner also make an effort to understand that background?</p>
+
+          <p>In my opinion, marriage is not about forcing each other to follow their individual standards of living. It is about finding a way for two people from different backgrounds to live together fairly.</p>
+
+          <p>However, there is one incident I will never forget.</p>
+
+          <p>At the time, my father had to go to Jakarta for a meeting. My sister was already married. There was no domestic helper at home because my mother felt that the children were already grown up, while our former helper also wanted to move to Taiwan to work as an Indonesian migrant worker.</p>
+
+          <p>So, at that time, it was just my mother and me at home.</p>
+
+          <p>I was still in middle school, while my mother was extremely busy with work. Unfortunately, I had not yet fully understood just how busy she was.</p>
+
+          <p>One day, I was attending my English tutoring class.</p>
+
+          <p>When the class ended, I called my mother several times, but she did not answer. All my friends had already been picked up, while I was still waiting.</p>
+
+          <p>Eventually, I tried calling again. This time, she answered.</p>
+
+          <p>Everything seemed fine. There was no problem. My mother simply said that she had fallen asleep earlier.</p>
+
+          <p>Not long after that, she came to pick me up.</p>
+
+          <p>As usual, I loved chatting with my mother throughout the ride home. But for some reason, this time, she did not respond.</p>
+
+          <p>She was just silent.</p>
+
+          <p>When we reached an intersection, I noticed that she was still riding the motorcycle at a high speed.</p>
+
+          <p>Something felt strange.</p>
+
+          <p>At the next intersection, I deliberately raised my voice to speak louder.</p>
+
+          <p>My mother was startled.</p>
+
+          <p>The motorcycle suddenly swerved and lost its balance. I managed to jump off, but my mother fell.</p>
+
+          <p>It turns out my mother was riding her motorcycle while asleep because she was so exhausted and unbearably sleepy.</p>
+
+          <p>There was blood mixed with sand. My mother lost consciousness.</p>
+
+          <p>Even now, that memory remains crystal clear in my mind.</p>
+
+          <p>I used to tell myself that I was fine. But the truth is, whenever someone rides a motorcycle at high speed with me as a passenger, I can still end up screaming hysterically out of fear. My chest tightens, and my heart starts pounding uncontrollably.</p>
+
+          <p>After falling, my mother tried to get back up. She even continued riding the motorcycle all the way home.</p>
+
+          <p>Once we arrived, my mother would not let me come near her. She cleaned her wounds herself using warm water, Rivanol, and various other medical supplies.</p>
+
+          <p>My mother tried to take care of her injuries on her own.</p>
+
+          <p>Even though she was struggling to walk, stand, and do many other things.</p>
+
+          <p>As a child, witnessing all of that was truly frightening.</p>
+
+          <p>And ever since that incident, for the first time, I thought to myself:</p>
+
+          <!-- Bold Turning Point Callout -->
+          <div class="my-8 rounded-3xl border-2 p-6 sm:p-8 text-center shadow-sm"
+               style="background-color: var(--bg-card-pink); border-color: var(--accent-primary);">
+            <p class="!mb-0 font-serif text-xl sm:text-2xl font-bold tracking-wide" style="color: var(--accent-primary);">
+              <strong>I DON'T WANT TO BE LIKE MY MOTHER.</strong>
+            </p>
+          </div>
+
+          <p>Not because I do not want to become a mother.</p>
+
+          <p>I simply do not want my children to witness something as frightening as what I once saw.</p>
+
+          <p>I do not want them to have to watch their mother suffer, push herself beyond her limits, and carry everything alone.</p>
+
+          <p>I want a more balanced division of responsibilities.</p>
+
+          <p>I want my children to see that their father and mother are both present, both responsible, and both looking after each other.</p>
+
+          <p>Perhaps this is where my desire to build a family with a fairer division of roles became even stronger.</p>
+        </section>
+
+        <div class="my-10 flex items-center justify-center gap-3 opacity-50">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76B99D]"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[#581825]"></span>
+        </div>
+
+        <!-- PART 8 -->
+        <section id="part-8" class="scroll-mt-28 mb-14">
+          <div class="mb-5">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2"
+                  style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+              Part 8
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug" style="color: var(--accent-primary);">
+              Marriage Is a Place Where We Keep Learning
+            </h2>
+          </div>
+
+          <p>So, why am I telling you all of this?</p>
+
+          <p>Because as I grow older, I find myself seeing more and more marital problems around me. From financial difficulties and mismatched expectations to infidelity and divorce.</p>
+
+          <p>Of course, every marriage has its own struggles. Not all of them are caused by the same things.</p>
+
+          <p>However, there is one thing that often catches my attention: the expectations people have of marriage do not always align with reality.</p>
+
+          <p>A wife must be this. A wife must do that. Women must take care of the house, raise the children, maintain their appearance, and still understand their husbands.</p>
+
+          <p>Meanwhile, some people continue to hold on to standards and mindsets from the past without trying to understand how life has changed today.</p>
+
+          <p>When women begin to speak up about how they feel, point out inequalities, and express that something is unfair, sometimes their voices are perceived as an act of defiance.</p>
+
+          <p>But shouldn't marriage be a place where two people learn to understand each other?</p>
+
+          <p>I do not want to get married just to fulfill the role of a wife, have sex, and give birth to children.</p>
+
+          <p>I want more than that.</p>
+
+          <p>I want to learn how to be a good partner. I want to learn how to be a mother, and I want my partner to learn how to be a father, too.</p>
+
+          <p>Later, if we have children, there will be so many things we need to discuss.</p>
+
+          <!-- Reflection Questions Box -->
+          <div class="my-7 rounded-3xl border p-6 sm:p-7"
+               style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <div class="space-y-3 font-serif italic text-lg" style="color: var(--accent-primary);">
+              <p class="!mb-2">What kind of children do we want to raise?</p>
+              <p class="!mb-2">How will we divide household responsibilities?</p>
+              <p class="!mb-2">What kind of education will we provide?</p>
+              <p class="!mb-2">What if one of us loses a job?</p>
+              <p class="!mb-2">What if one of us becomes ill?</p>
+              <p class="!mb-2">How will we handle disagreements?</p>
+              <p class="!mb-0">How will we maintain our relationship when life is not going well?</p>
+            </div>
+          </div>
+
+          <p>It turns out that preparing for marriage goes far beyond deciding on the date, venue, outfits, or wedding theme.</p>
+
+          <p>There is an entire life ahead of us that needs to be considered together.</p>
+
+          <!-- Sub-section 8.1 -->
+          <h3 id="sub-cvs" class="scroll-mt-28 font-serif text-xl sm:text-2xl font-bold mt-12 mb-4 pt-4 border-t"
+              style="color: var(--accent-primary); border-color: var(--border-subtle);">
+            Showing Each Other Our CVs Before Making a Commitment
+          </h3>
+
+          <p>I have this one thought.</p>
+
+          <p>When we reach the stage of seriously committing to someone, I think that is the right time to show each other our CVs.</p>
+
+          <p>Not employment CVs, of course. Hahaha.</p>
+
+          <p>What I mean is that we need to introduce ourselves fully to our potential life partners.</p>
+
+          <div class="my-6 rounded-2xl border-l-4 p-5 sm:p-6 space-y-2"
+               style="background-color: var(--bg-card-mint); border-color: var(--accent-mint);">
+            <p class="!mb-1.5">This is who I am.</p>
+            <p class="!mb-1.5">This is the family I grew up in.</p>
+            <p class="!mb-1.5">I have big dreams and goals in life.</p>
+            <p class="!mb-1.5">I have my own habits, principles, values, strengths, and weaknesses.</p>
+            <p class="!mb-1.5">I have life experiences that have shaped the way I think.</p>
+            <p class="!mb-0">I want to work. I want to grow. I also want to build a family.</p>
+          </div>
+
+          <p>I want all of these things to be discussed from the beginning, not hidden away until they eventually become sources of conflict after marriage.</p>
+
+          <p>Because when we choose someone to be our life partner, shouldn't we also make an effort to understand the world that has shaped who they are?</p>
+
+          <p>And what if it turns out that our partner does not share the same background, principles, or way of thinking?</p>
+
+          <p>In my opinion, the answer is not to immediately force our own views onto them or assume that one person must always give in.</p>
+
+          <p>We need to learn how to understand, communicate, negotiate, and find common ground.</p>
+
+          <p>However, there is one thing I really want to emphasize:</p>
+
+          <!-- Callout Statement -->
+          <div class="my-8 rounded-3xl border-2 p-6 sm:p-8 text-center shadow-sm"
+               style="background-color: var(--bg-card-pink); border-color: var(--accent-primary);">
+            <p class="!mb-0 font-serif text-lg sm:text-xl font-bold tracking-wide" style="color: var(--accent-primary);">
+              <strong>PLEASE, STOP COMPARING THE WORLD OF THE PAST WITH THE WORLD WE LIVE IN TODAY.</strong>
+            </p>
+          </div>
+
+          <p>The world has changed. Social, economic, and educational conditions, as well as life opportunities, are different now.</p>
+
+          <p>We cannot keep using the standards of the past to address today's problems without being willing to reevaluate them.</p>
+
+          <p>This is where I believe that learning does not only happen inside a classroom.</p>
+
+          <p>Learning also happens when we listen to our partners, accept criticism, acknowledge our mistakes, understand change, and remain willing to improve ourselves.</p>
+
+          <p>I believe that every problem has the potential to be resolved.</p>
+
+          <p>But there is one important condition: the willingness to <strong>LEARN, DEVELOP, AND GROW.</strong></p>
+
+          <p>It is okay to make mistakes.</p>
+
+          <p>We try again.</p>
+
+          <p>We reflect again.</p>
+
+          <p>We make things better again.</p>
+
+          <!-- Sub-section 8.2 -->
+          <h3 id="sub-failure" class="scroll-mt-28 font-serif text-xl sm:text-2xl font-bold mt-12 mb-4 pt-4 border-t"
+              style="color: var(--accent-primary); border-color: var(--border-subtle);">
+            Learning from Failure
+          </h3>
+
+          <p>I can say all of this because I have experienced failure many times myself.</p>
+
+          <p>There have been phases in my life when I felt extremely exhausted, even fed up with everything. I had given everything I could and tried my absolute best, but the results did not always turn out the way I had hoped.</p>
+
+          <p>However, through those experiences, I learned that the world is not always fair.</p>
+
+          <p>There are things we fight so hard for, yet they still do not become ours.</p>
+
+          <p>There are prayers that are not answered in the way we want.</p>
+
+          <p>There are opportunities we lose.</p>
+
+          <p>There are people we cannot hold on to.</p>
+
+          <p>But I believe that God is the Most Just. Sometimes, the things we do not receive actually open the way for something far better than what we once asked for.</p>
+
+          <p>Through those experiences, I have grown into someone who does not give up easily.</p>
+
+          <p>No matter how painful things get, I always try to stand back up.</p>
+
+          <p>But it turns out there is another side to this habit that I have only recently become aware of.</p>
+
+          <p>In my last relationship, I realized that I often created long lists of all the possible bad things that could happen.</p>
+
+          <p>I was too busy preparing myself for things that might never even happen.</p>
+
+          <p>I kept thinking about the possibility of being abandoned, disappointed, hurt, and all sorts of other scenarios.</p>
+
+          <p>Without realizing it, I was forgetting to appreciate the little moments that were happening right in front of me.</p>
+
+          <p>I was so busy being afraid of losing something that I forgot to enjoy what I already had.</p>
+
+          <p>And that became another important lesson for me.</p>
+
+          <p>It turns out that being strong does not mean we always have to prepare ourselves for the worst.</p>
+
+          <p>Sometimes, we also need to learn how to feel safe, enjoy life, and let things unfold without having to control everything.</p>
+
+          <p>At least now, I am beginning to become more honest with myself.</p>
+
+          <p>I am learning to recognize my mistakes, understand my thought patterns, and work on the things that still need improvement.</p>
+
+          <p>For me, the process is simple:</p>
+
+          <!-- Growth Cycle Visual Stepper -->
+          <div class="my-8 rounded-3xl border p-6 sm:p-8 text-center shadow-sm"
+               style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-serif text-base sm:text-lg font-bold"
+                 style="color: var(--accent-primary);">
+              <span class="rounded-2xl px-3.5 py-2" style="background-color: var(--bg-card-pink);">Mistake</span>
+              <span class="text-[#76B99D]">→</span>
+              <span class="rounded-2xl px-3.5 py-2" style="background-color: var(--bg-card-mint);">Step Back</span>
+              <span class="text-[#76B99D]">→</span>
+              <span class="rounded-2xl px-3.5 py-2" style="background-color: var(--bg-card-pink);">Reflect</span>
+              <span class="text-[#76B99D]">→</span>
+              <span class="rounded-2xl px-3.5 py-2" style="background-color: var(--bg-card-mint);">Learn</span>
+              <span class="text-[#76B99D]">→</span>
+              <span class="rounded-2xl px-3.5 py-2 text-white bg-[#581825]">Grow</span>
+            </div>
+          </div>
+
+          <!-- Sub-section 8.3 -->
+          <h3 id="sub-perfect" class="scroll-mt-28 font-serif text-xl sm:text-2xl font-bold mt-12 mb-4 pt-4 border-t"
+              style="color: var(--accent-primary); border-color: var(--border-subtle);">
+            I Am Not Looking for Someone Perfect
+          </h3>
+
+          <p>At the end of the day, I do not need a perfect partner.</p>
+
+          <p>I do not need someone who is always right, never makes mistakes, or always knows how to handle every situation.</p>
+
+          <p>I simply want someone who is willing to learn.</p>
+
+          <div class="my-6 rounded-2xl border p-5 sm:p-6 space-y-2.5"
+               style="background-color: var(--bg-card-pink); border-color: rgba(88, 24, 37, 0.18);">
+            <p class="!mb-1.5">If they make a mistake, they are willing to admit it.</p>
+            <p class="!mb-1.5">If we have different opinions, they are willing to discuss them.</p>
+            <p class="!mb-1.5">If there is a problem, they do not immediately disappear.</p>
+            <p class="!mb-1.5">If they do not understand something, they are willing to try to understand.</p>
+            <p class="!mb-0">If life changes, they are willing to adapt.</p>
+          </div>
+
+          <p>I want us to be able to remind each other without feeling attacked, correct each other without putting each other down, and support one another without losing our individual identities.</p>
+
+          <p>I want a relationship that is not just about two people loving each other, but also about two people who are willing to grow together.</p>
+
+          <p>Because to me, love alone is not enough without responsibility, communication, and the willingness to keep working on ourselves.</p>
+
+          <p>And there is one more thing I want to say.</p>
+
+          <p>Sometimes, when someone tries to communicate something, it does not necessarily mean they are trying to attack or blame you.</p>
+
+          <p>Perhaps they are simply trying to explain how they feel, what they need, and what they hope can be improved.</p>
+
+          <p>If every conversation feels like an attack, perhaps there is a part of ourselves that still needs attention and healing.</p>
+
+          <p>Not so that we can blame each other, but so that we can learn to listen without constantly feeling threatened.</p>
+
+          <p>I am still learning, too. I do not consider myself to be the one who is always right.</p>
+
+          <p>I have flaws, wounds, fears, and so many things I still need to work on.</p>
+
+          <p>But isn't that exactly why we need to keep learning?</p>
+
+          <p>I am not looking for a perfect marriage. I am looking for someone who is willing to learn, develop, and grow alongside me.</p>
+
+          <p>Because to me, marriage is not the end of the learning process.</p>
+
+          <p>In fact, marriage is one of the longest learning journeys we will ever experience in life.</p>
+
+          <blockquote class="saveable-quote relative mt-8 rounded-3xl border-l-4 p-6 sm:p-8 shadow-sm"
+                      style="background-color: var(--bg-card-mint); border-color: var(--accent-mint);">
+            <div class="flex items-start justify-between gap-4">
+              <p class="!mb-0 font-serif text-xl sm:text-2xl italic font-semibold leading-relaxed" style="color: var(--accent-primary);">
+                And I want to walk that journey with someone who shares the same desire.
+              </p>
+              <button type="button" class="bookmark-btn shrink-0 rounded-xl p-2 text-xs font-semibold transition hover:scale-105"
+                      style="background-color: var(--bg-surface); color: var(--accent-primary);"
+                      data-quote="In fact, marriage is one of the longest learning journeys we will ever experience in life. And I want to walk that journey with someone who shares the same desire."
+                      title="Save this quote">
+                ♡ Save
+              </button>
+            </div>
+          </blockquote>
+        </section>
+
+        <!-- Interactive Reflection & Bookmark Sanctuary Footer -->
+        <footer id="reflection-sanctuary" class="scroll-mt-28 mt-16 pt-10 border-t" style="border-color: var(--border-subtle);">
+          <div class="rounded-3xl border p-6 sm:p-9 shadow-sm"
+               style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider mb-1.5"
+                      style="background-color: var(--bg-card-pink); color: var(--accent-primary);">
+                  Reader Sanctuary
+                </span>
+                <h3 class="font-serif text-2xl font-bold" style="color: var(--accent-primary);">
+                  Saved Quotes &amp; Personal Reflections
+                </h3>
+              </div>
+              <button id="back-to-top-btn" type="button"
+                      class="inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-semibold transition hover:opacity-90"
+                      style="background-color: var(--bg-card-mint); color: var(--accent-primary);">
+                <span>↑ Back to Top</span>
+              </button>
+            </div>
+
+            <p class="text-sm opacity-80 mb-6">
+              Select any sentence in the essay to save it, bookmark featured quotes, or write your own personal reflection below (saved privately in your browser).
+            </p>
+
+            <!-- Saved Quotes List -->
+            <div class="mb-8">
+              <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--accent-primary);">
+                Bookmarked Passages
+              </h4>
+              <div id="saved-quotes-container" class="space-y-3">
+                <p id="no-quotes-msg" class="text-xs italic opacity-65 rounded-2xl border border-dashed p-4 text-center" style="border-color: var(--border-subtle);">
+                  No passages saved yet. Highlight any line while reading or click "♡ Save" on a quote card.
+                </p>
+              </div>
+            </div>
+
+            <!-- Personal Reflection Note Form -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--accent-primary);">
+                Leave a Personal Note
+              </h4>
+              <form id="reflection-form" class="space-y-3">
+                <textarea id="reflection-input" rows="3"
+                          placeholder="What resonated most with you from this essay? Write a note to yourself..."
+                          class="w-full rounded-2xl border p-4 text-sm focus:outline-none focus:ring-2 transition"
+                          style="background-color: var(--bg-page); color: var(--text-main); border-color: var(--border-subtle);"></textarea>
+                <div class="flex items-center justify-between gap-3">
+                  <span id="note-status" class="text-xs text-[#76B99D] font-medium"></span>
+                  <button type="submit"
+                          class="rounded-2xl bg-[#581825] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#7A2536]">
+                    Save Reflection
+                  </button>
+                </div>
+              </form>
+
+              <div id="saved-notes-container" class="mt-5 space-y-3"></div>
+            </div>
+          </div>
+        </footer>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- Floating Text Selection Highlighter Popover -->
+  <div id="selection-popover" class="fixed z-50 hidden -translate-x-1/2 transform">
+    <button id="save-selection-btn" type="button"
+            class="flex items-center gap-1.5 rounded-full bg-[#581825] px-4 py-2 text-xs font-semibold text-white shadow-lg transition hover:bg-[#7A2536]">
+      <span>✦ Save Quote</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden rounded-2xl border px-4 py-3 text-xs font-semibold shadow-lg transition-all"
+       style="background-color: var(--bg-surface); border-color: var(--accent-mint); color: var(--accent-primary);">
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Chapter Data & TOC Population
+      const chapters = [
+        { id: 'intro', label: 'Opening Reflection' },
+        { id: 'part-1', label: 'Part 1 — Financial Independence' },
+        { id: 'part-2', label: 'Part 2 — When Marriage Shifts' },
+        { id: 'part-3', label: 'Part 3 — Being the Family Bridge' },
+        { id: 'part-4', label: "Part 4 — Mother's Advice" },
+        { id: 'part-5', label: 'Part 5 — Built from Scratch' },
+        { id: 'part-6', label: 'Part 6 — Career and Family' },
+        { id: 'part-7', label: 'Part 7 — Fair Division of Roles' },
+        { id: 'part-8', label: 'Part 8 — Keep Learning' },
+        { id: 'sub-cvs', label: '↳ Showing Our CVs', sub: true },
+        { id: 'sub-failure', label: '↳ Learning from Failure', sub: true },
+        { id: 'sub-perfect', label: '↳ Not Looking for Perfect', sub: true },
+      ];
+
+      const desktopTocList = document.getElementById('desktop-toc-list');
+      const mobileTocList = document.getElementById('mobile-toc-list');
+
+      chapters.forEach(ch => {
+        const liDesktop = document.createElement('li');
+        liDesktop.innerHTML = `
+          <a href="#${ch.id}" data-target="${ch.id}"
+             class="toc-link block rounded-xl px-3 py-2 transition-colors hover:bg-black/5 ${ch.sub ? 'pl-6 opacity-80' : ''}">
+            ${ch.label}
+          </a>`;
+        desktopTocList.appendChild(liDesktop);
+
+        const liMobile = document.createElement('li');
+        liMobile.innerHTML = `
+          <a href="#${ch.id}" data-target="${ch.id}"
+             class="mobile-toc-link block rounded-xl px-3 py-2 transition-colors hover:bg-black/5 ${ch.sub ? 'pl-6 opacity-80' : ''}">
+            ${ch.label}
+          </a>`;
+        mobileTocList.appendChild(liMobile);
+      });
+
+      // Mobile TOC Toggle
+      const mobileTocBtn = document.getElementById('mobile-toc-btn');
+      const mobileTocDrawer = document.getElementById('mobile-toc-drawer');
+      const closeMobileToc = document.getElementById('close-mobile-toc');
+
+      mobileTocBtn.addEventListener('click', () => {
+        mobileTocDrawer.classList.toggle('hidden');
+      });
+      closeMobileToc.addEventListener('click', () => {
+        mobileTocDrawer.classList.add('hidden');
+      });
+      document.querySelectorAll('.mobile-toc-link').forEach(link => {
+        link.addEventListener('click', () => mobileTocDrawer.classList.add('hidden'));
+      });
+
+      // 2. Scroll Progress & Active Section Highlighting
+      const progressBar = document.getElementById('reading-progress');
+      const percentRead = document.getElementById('percent-read');
+      const currentChapterLabel = document.getElementById('current-chapter-label');
+      const tocLinks = document.querySelectorAll('.toc-link');
+
+      function updateScrollState() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+        progressBar.style.width = `${progress}%`;
+        if (percentRead) percentRead.textContent = `${Math.round(progress)}%`;
+
+        // Determine active section
+        let currentId = chapters[0].id;
+        let currentLabel = chapters[0].label;
+
+        for (const ch of chapters) {
+          const el = document.getElementById(ch.id);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= 180) {
+              currentId = ch.id;
+              currentLabel = ch.label.replace('↳ ', '');
+            }
+          }
+        }
+
+        if (currentChapterLabel) currentChapterLabel.textContent = currentLabel;
+        tocLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.target === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+      updateScrollState();
+
+      // 3. Reader Controls: Font Size & Evening Mode
+      const fontSizes = {
+        small: '1rem',
+        medium: '1.125rem',
+        large: '1.26rem'
+      };
+      const fontBtns = document.querySelectorAll('.font-size-btn');
+
+      function applyFontSize(sizeKey) {
+        document.documentElement.style.setProperty('--body-font-size', fontSizes[sizeKey] || fontSizes.medium);
+        fontBtns.forEach(btn => {
+          const isSelected = btn.dataset.font === sizeKey;
+          btn.style.backgroundColor = isSelected ? 'var(--bg-card-pink)' : 'transparent';
+          btn.style.color = isSelected ? 'var(--accent-primary)' : 'inherit';
+        });
+        localStorage.setItem('journal_font_size', sizeKey);
+      }
+
+      fontBtns.forEach(btn => {
+        btn.addEventListener('click', () => applyFontSize(btn.dataset.font));
+      });
+      applyFontSize(localStorage.getItem('journal_font_size') || 'medium');
+
+      // Theme Toggle (Cream Paper vs Evening Mode)
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isEvening) {
+        document.body.classList.toggle('evening-mode', isEvening);
+        themeIcon.textContent = isEvening ? '☀️' : '🌙';
+        themeLabel.textContent = isEvening ? 'Cream Paper' : 'Evening';
+        localStorage.setItem('journal_evening_mode', isEvening ? '1' : '0');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const isCurrentlyEvening = document.body.classList.contains('evening-mode');
+        applyTheme(!isCurrentlyEvening);
+      });
+      applyTheme(localStorage.getItem('journal_evening_mode') === '1');
+
+      // 4. Toast Notification Helper
+      const toastBanner = document.getElementById('toast-banner');
+      let toastTimeout;
+      function showToast(msg) {
+        toastBanner.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toastBanner.classList.add('hidden'), 2600);
+      }
+
+      // 5. Bookmarked Quotes & Reflection Notes (localStorage)
+      let savedQuotes = JSON.parse(localStorage.getItem('journal_saved_quotes') || '[]');
+      let savedNotes = JSON.parse(localStorage.getItem('journal_saved_notes') || '[]');
+
+      const savedQuotesContainer = document.getElementById('saved-quotes-container');
+      const noQuotesMsg = document.getElementById('no-quotes-msg');
+      const savedCountBadge = document.getElementById('saved-count-badge');
+
+      function renderSavedQuotes() {
+        savedCountBadge.textContent = savedQuotes.length;
+        savedQuotesContainer.innerHTML = '';
+
+        if (savedQuotes.length === 0) {
+          savedQuotesContainer.appendChild(noQuotesMsg);
+          return;
+        }
+
+        savedQuotes.forEach((quote, idx) => {
+          const card = document.createElement('div');
+          card.className = 'flex items-start justify-between gap-3 rounded-2xl border-l-4 p-4 text-sm';
+          card.style.backgroundColor = 'var(--bg-card-pink)';
+          card.style.borderColor = 'var(--accent-primary)';
+          card.innerHTML = `
+            <p class="font-serif italic leading-relaxed">“${quote}”</p>
+            <button type="button" data-idx="${idx}" class="remove-quote-btn shrink-0 text-xs opacity-60 hover:opacity-100 p-1" title="Remove">✕</button>
+          `;
+          savedQuotesContainer.appendChild(card);
+        });
+
+        document.querySelectorAll('.remove-quote-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const index = Number(e.currentTarget.dataset.idx);
+            savedQuotes.splice(index, 1);
+            localStorage.setItem('journal_saved_quotes', JSON.stringify(savedQuotes));
+            renderSavedQuotes();
+            syncBookmarkButtons();
+          });
+        });
+      }
+
+      function addQuote(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        if (!savedQuotes.includes(clean)) {
+          savedQuotes.unshift(clean);
+          localStorage.setItem('journal_saved_quotes', JSON.stringify(savedQuotes));
+          renderSavedQuotes();
+          syncBookmarkButtons();
+          showToast('✦ Passage saved to your Reader Sanctuary');
+        } else {
+          showToast('Passage is already bookmarked');
+        }
+      }
+
+      function syncBookmarkButtons() {
+        document.querySelectorAll('.bookmark-btn').forEach(btn => {
+          const isSaved = savedQuotes.includes(btn.dataset.quote);
+          btn.textContent = isSaved ? '♥ Saved' : '♡ Save';
+        });
+      }
+
+      document.querySelectorAll('.bookmark-btn').forEach(btn => {
+        btn.addEventListener('click', () => addQuote(btn.dataset.quote));
+      });
+
+      // Text Selection Popover inside Essay
+      const essayArticle = document.getElementById('essay-article');
+      const selectionPopover = document.getElementById('selection-popover');
+      const saveSelectionBtn = document.getElementById('save-selection-btn');
+      let currentSelectedText = '';
+
+      document.addEventListener('mouseup', () => {
+        const selection = window.getSelection();
+        const selectedStr = selection ? selection.toString().trim() : '';
+
+        if (selectedStr.length > 12 && essayArticle.contains(selection.anchorNode)) {
+          const range = selection.getRangeAt(0);
+          const rect = range.getBoundingClientRect();
+          currentSelectedText = selectedStr;
+          selectionPopover.style.top = `${Math.max(60, rect.top - 44)}px`;
+          selectionPopover.style.left = `${rect.left + rect.width / 2}px`;
+          selectionPopover.classList.remove('hidden');
+        } else {
+          selectionPopover.classList.add('hidden');
+        }
+      });
+
+      saveSelectionBtn.addEventListener('click', () => {
+        if (currentSelectedText) {
+          addQuote(currentSelectedText);
+          selectionPopover.classList.add('hidden');
+          window.getSelection().removeAllRanges();
+        }
+      });
+
+      // Personal Reflection Notes
+      const reflectionForm = document.getElementById('reflection-form');
+      const reflectionInput = document.getElementById('reflection-input');
+      const savedNotesContainer = document.getElementById('saved-notes-container');
+
+      function renderNotes() {
+        savedNotesContainer.innerHTML = '';
+        savedNotes.forEach((note, idx) => {
+          const item = document.createElement('div');
+          item.className = 'rounded-2xl border p-4 text-sm';
+          item.style.backgroundColor = 'var(--bg-card-mint)';
+          item.style.borderColor = 'var(--border-subtle)';
+          item.innerHTML = `
+            <div class="flex items-center justify-between mb-1.5 text-[11px] opacity-70">
+              <span>${note.date}</span>
+              <button type="button" data-idx="${idx}" class="delete-note-btn hover:underline">Delete</button>
+            </div>
+            <p class="leading-relaxed whitespace-pre-line">${note.text}</p>
+          `;
+          savedNotesContainer.appendChild(item);
+        });
+
+        document.querySelectorAll('.delete-note-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = Number(e.currentTarget.dataset.idx);
+            savedNotes.splice(idx, 1);
+            localStorage.setItem('journal_saved_notes', JSON.stringify(savedNotes));
+            renderNotes();
+          });
+        });
+      }
+
+      reflectionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = reflectionInput.value.trim();
+        if (!text) return;
+        const dateStr = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+        savedNotes.unshift({ text, date: dateStr });
+        localStorage.setItem('journal_saved_notes', JSON.stringify(savedNotes));
+        reflectionInput.value = '';
+        renderNotes();
+        showToast('Reflection note saved locally');
+      });
+
+      // Back to Top
+      document.getElementById('back-to-top-btn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      renderSavedQuotes();
+      syncBookmarkButtons();
+      renderNotes();
+    });
+  </script>
+</body>
+</html>
